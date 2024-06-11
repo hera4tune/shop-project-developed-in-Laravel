@@ -13,12 +13,18 @@ use function App\Helpers\hasCreateRoute;
 
 class UserController extends XController
 {
+
+    // protected  $_MODEL_ = User::class;
+    // protected  $SAVE_REQUEST = UserSaveRequest::class;
+
     protected $cols = [];
+    protected $extra_cols = [];
 
     protected $searchable = [];
 
+    protected $listView = 'admin.users.user-list';
+    protected $formView = 'admin.users.user-form';
 
-    protected const request = UserSaveRequest::class;
 
     protected $buttons = [
         'edit' =>
@@ -29,6 +35,17 @@ class UserController extends XController
             ['title' => "Remove", 'class' => 'btn-outline-danger delete-confirm', 'icon' => 'ri-close-line'],
     ];
 
+
+    public function __construct()
+    {
+        parent::__construct(User::class, UserSaveRequest::class);
+    }
+
+    /**
+     * @param $user User
+     * @param $request  UserSaveRequest
+     * @return User
+     */
     public function save($user, $request)
     {
 
@@ -66,13 +83,13 @@ class UserController extends XController
         switch ($action) {
             case 'delete':
                 $msg = __(':COUNT items deleted successfully', ['COUNT' => count($ids)]);
-                self::_MODEL_::destroy($ids);
+                $this->_MODEL_::destroy($ids);
                 break;
             /**restore*/
             case 'restore':
                 $msg = __(':COUNT items restored successfully', ['COUNT' => count($ids)]);
                 foreach ($ids as $id) {
-                    self::_MODEL_::withTrashed()->find($id)->restore();
+                    $this->_MODEL_::withTrashed()->find($id)->restore();
                 }
                 break;
             /*restore**/
