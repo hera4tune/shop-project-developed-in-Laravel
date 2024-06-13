@@ -18,7 +18,7 @@ class Gallery extends Model implements HasMedia
     public $translatable = ['title','description'];
     public function images()
     {
-        return $this->hasMany(Images::class, 'gallery_id', 'id')->orderBy('sort')->orderByDesc('id');
+        return $this->hasMany(Image::class, 'gallery_id', 'id')->orderBy('sort')->orderByDesc('id');
     }
 
     public function registerMediaConversions(Media $media = null): void
@@ -35,7 +35,8 @@ class Gallery extends Model implements HasMedia
 
         $this->addMediaConversion('gthumb')->width($t[0])
             ->height($t[1])
-            ->crop(Manipulations::CROP_CENTER, $t[0], $t[1])->optimize();
+            ->nonQueued()
+            ->crop( $t[0], $t[1])->optimize();
 //                    ->watermark(public_path('images/logo.png'))->watermarkOpacity(50);
 //                    ->withResponsiveImages();
     }
@@ -45,7 +46,7 @@ class Gallery extends Model implements HasMedia
         return 'slug';
     }
 
-    public function imgurl()
+    public function imgUrl()
     {
         if ($this->getMedia()->count() > 0) {
             return $this->getMedia()->first()->getUrl('gthumb');

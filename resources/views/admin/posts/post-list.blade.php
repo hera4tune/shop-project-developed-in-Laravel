@@ -11,5 +11,6 @@
     {{--  Other filters --}}
 @endsection
 @section('bulk')
-    {{--    <option value="-"> - </option> --}}
+        <option value="publish"> {{__("Publish")}} </option>
+        <option value="draft"> {{__("Draft")}} </option>
 @endsection
