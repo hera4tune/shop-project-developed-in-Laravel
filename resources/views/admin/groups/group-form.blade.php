@@ -55,82 +55,87 @@
                     @endif
                 </h1>
 
-                <div class="form-group row">
-                    <div class="col-md-6 mt-3">
-                        <label for="name">
-                            {{__('Category name')}}
-                        </label>
-                        <input name="name" type="text" class="form-control @error('name') is-invalid @enderror"
-                               placeholder="{{__('Group name')}}" value="{{old('name',$item->name??null)}}"/>
-                    </div>
-                    <div class="col-md-6 mt-3">
-                        <label for="name">
-                            {{__('Category slug')}}
-                        </label>
-                        <input name="slug" type="text" class="form-control @error('slug') is-invalid @enderror"
-                               placeholder="{{__('Group slug')}}" value="{{old('slug',$item->slug??null)}}"/>
-                    </div>
-                    <div class="col-md-12 mt-3">
-                        <div class="form-group">
-                            <label for="subtitle">
-                                {{__('Subtitle')}}
-                            </label>
-                            <input name="subtitle" type="text"
-                                   class="form-control @error('subtitle') is-invalid @enderror" id="subtitle"
-                                   placeholder="{{__('Subtitle')}}" value="{{old('subtitle',$item->subtitle??null)}}"/>
-                        </div>
-                    </div>
-                    <div class="col-md-4 mt-3">
-                        <label for="parent">
-                            {{__('Group Parent')}}
-                        </label>
-                        <select name="parent_id" id="parent"
-                                class="form-control @error('parent') is-invalid @enderror">
-                            <option value=""> {{__('No parent')}} </option>
-                            @foreach($cats as $cat )
-                                @if( !isset($item) || $cat->id != $item->id )
-                                    <option value="{{ $cat->id }}"
-                                            @if (old('parent',$item->parent_id??null) == $cat->id  ) selected @endif >
-                                        {{$cat->name}}
-                                    </option>
-                                @endif
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="col-md-4 mt-3">
-                        <div class="form-group">
-                            <label for="image">
-                                {{__('Feature image')}}
-                            </label>
-                            <input accept=".jpg,.png,.svg" name="image" type="file"
-                                   class="form-control @error('image') is-invalid @enderror" id="image"
-                                   placeholder="{{__('Feature image')}}"/>
-                        </div>
-                    </div>
-                    <div class="col-md-4 mt-3">
-                        <div class="form-group">
-                            <label for="bg">
-                                {{__('Background image')}}
-                            </label>
-                            <input accept=".jpg,.png,.svg" name="bg" type="file"
-                                   class="form-control @error('bg') is-invalid @enderror" id="bg"
-                                   placeholder="{{__('Background image')}}"/>
-                        </div>
-                    </div>
+                <div class="row">
 
-                    <div class="col-md-12 mt-3">
-                        <label for="description">
-                            {{__('Description')}}
-                        </label>
-                        <textarea rows="5" name="description"
-                                  class="form-control @error('description') is-invalid @enderror"
-                                  placeholder="{{__('Description')}}">{{old('description',$item->description??null)}}</textarea>
-                    </div>
-                    <div class="col-md-12">
-                        <label> &nbsp;</label>
-                        <input name="" type="submit" class="btn btn-primary mt-2" value="{{__('Save')}}"/>
+                    <div class="form-group row">
+                        <div class="col-md-6 mt-3">
+                            <label for="name">
+                                {{__('Group name')}}
+                            </label>
+                            <input name="name" type="text" class="form-control @error('name') is-invalid @enderror"
+                                   placeholder="{{__('Group name')}}" value="{{old('name',$item->name??null)}}"/>
+                        </div>
+                        <div class="col-md-6 mt-3">
+                            <label for="name">
+                                {{__('Group slug')}}
+                            </label>
+                            <input name="slug" type="text" class="form-control @error('slug') is-invalid @enderror"
+                                   placeholder="{{__('Group slug')}}" value="{{old('slug',$item->slug??null)}}"/>
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <div class="form-group">
+                                <label for="subtitle">
+                                    {{__('Subtitle')}}
+                                </label>
+                                <input name="subtitle" type="text"
+                                       class="form-control @error('subtitle') is-invalid @enderror" id="subtitle"
+                                       placeholder="{{__('Subtitle')}}"
+                                       value="{{old('subtitle',$item->subtitle??null)}}"/>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mt-3">
+                            <label for="parent">
+                                {{__('Group Parent')}}
+                            </label>
+                            <select name="parent_id" id="parent"
+                                    class="form-control @error('parent') is-invalid @enderror">
+                                <option value=""> {{__('No parent')}} </option>
+                                @foreach($cats as $cat )
+                                    @if( !isset($item) || $cat->id != $item->id )
+                                        <option value="{{ $cat->id }}"
+                                                @if (old('parent',$item->parent_id??null) == $cat->id  ) selected @endif >
+                                            {{$cat->name}}
+                                        </option>
+                                    @endif
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-4 mt-3">
+                            <div class="form-group">
+                                <label for="image">
+                                    {{__('Feature image')}}
+                                </label>
+                                <input accept=".jpg,.png,.svg" name="image" type="file"
+                                       class="form-control @error('image') is-invalid @enderror" id="image"
+                                       placeholder="{{__('Feature image')}}"/>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mt-3">
+                            <div class="form-group">
+                                <label for="bg">
+                                    {{__('Background image')}}
+                                </label>
+                                <input accept=".jpg,.png,.svg" name="bg" type="file"
+                                       class="form-control @error('bg') is-invalid @enderror" id="bg"
+                                       placeholder="{{__('Background image')}}"/>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 mt-3">
+                            <label for="description">
+                                {{__('Description')}}
+                            </label>
+                            <textarea rows="5" name="description"
+                                      class="form-control @error('description') is-invalid @enderror"
+                                      placeholder="{{__('Description')}}">{{old('description',$item->description??null)}}</textarea>
+                        </div>
+                        <div class="col-md-12">
+                            <label> &nbsp;</label>
+                            <input name="" type="submit" class="btn btn-primary mt-2" value="{{__('Save')}}"/>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
