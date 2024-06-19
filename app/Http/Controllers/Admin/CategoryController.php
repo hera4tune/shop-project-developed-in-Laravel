@@ -99,7 +99,13 @@ class CategoryController extends XController
                 $msg = __(':COUNT items deleted successfully', ['COUNT' => count($ids)]);
                 $this->_MODEL_::destroy($ids);
                 break;
-
+            case 'restore':
+                $msg = __(':COUNT items restored successfully', ['COUNT' => count($ids)]);
+                foreach ($ids as $id) {
+                    $this->_MODEL_::withTrashed()->find($id)->restore();
+                }
+                break;
+            /*restore**/
             default:
                 $msg = __('Unknown bulk action : :ACTION', ["ACTION" => $action]);
         }
@@ -118,5 +124,11 @@ class CategoryController extends XController
         return $this->bringUp($request, $item);
     }
 
+    /**restore*/
+    public function restore($item)
+    {
+        return parent::restoreing(Category::withTrashed()->where('id', $item)->first());
+    }
+    /*restore**/
 
 }
