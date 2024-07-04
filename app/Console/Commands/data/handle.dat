@@ -1,16 +1,21 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Resources\Views\Segments;
+
+use App\Models\Part;
 
 class Handle
 {
-    public static function onAdd(){
+    public static function onAdd(Part $part = null)
+    {
 
     }
-    public static function onRemove(){
+    public static function onRemove(Part $part = null)
+    {
 
     }
-    public static function onMount(){
+    public static function onMount(Part $part = null)
+    {
 
     }
 }
