@@ -24,7 +24,7 @@ class NoLinkImage
         $setting = new Setting();
         $setting->section = 'theme';
         $setting->key = $part->area->name . '_' . $part->part.'_dark';
-        $setting->value = Group::first()->id;
+        $setting->value = 0;
         $setting->size = 6;
         $setting->type = 'CHECKBOX';
 //        $setting->data = json_encode(['xmin' => 2, 'xmax' => 90]);
@@ -34,6 +34,8 @@ class NoLinkImage
     public static function onRemove(Part $part = null)
     {
 
+        Setting::where('key',$part->area->name . '_' . $part->part.'_group')->first()?->delete();
+        Setting::where('key',$part->area->name . '_' . $part->part.'_dark')->first()?->delete();
     }
     public static function onMount(Part $part = null)
     {
