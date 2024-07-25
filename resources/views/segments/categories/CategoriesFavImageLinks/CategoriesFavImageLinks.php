@@ -30,7 +30,7 @@ class CategoriesFavImageLinks
         $setting->size = 6;
         $setting->type = 'CATEGORY';
 //        $setting->data = json_encode(['xmin' => 2, 'xmax' => 90]);
-        $setting->title =  $part->area->name . ' ' . $part->part. ' group';
+        $setting->title =  $part->area->name . ' ' . $part->part. ' category';
         $setting->save();
 
     }
