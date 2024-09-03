@@ -8,7 +8,17 @@
     {{__("Tickets list")}} -
 @endsection
 @section('filter')
-    {{--  Other filters --}}
+    <h2>
+        <i class="ri-shield-check-line"></i>
+        {{__("Status")}}:
+    </h2>
+    <searchable-multi-select
+        :items='{{arrayNormolizeVueCompatible(\App\Models\Ticket::$ticket_statuses, true)}}'
+        title-field="name"
+        value-field="name"
+        xname="filter[status]"
+        :xvalue='{{request()->input('filter.status','[]')}}'
+        :close-on-Select="true"></searchable-multi-select>
 @endsection
 @section('bulk')
         <option value="close"> {{__("Close")}} </option>
