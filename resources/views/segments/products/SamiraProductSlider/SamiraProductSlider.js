@@ -1,6 +1,6 @@
 import {tns} from "tiny-slider/src/tiny-slider";
 
-var author ;
+var samSlider ;
 
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('#samira-slider')?.forEach(function (el) {
@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
             console.log('ignore');
             return 'ignore';
         }
-        author = tns({
+        samSlider = tns({
             container: el,
             items: 1.5,
             // edgePadding: 50,
@@ -26,16 +26,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelector('#sam-nxt')?.addEventListener('click',function () {
         if (document.documentElement.getAttribute('dir') === 'rtl'){
-            author.goTo('prev');
+            samSlider.goTo('prev');
         }else{
-            author.goTo('next');
+            samSlider.goTo('next');
         }
     });
     document.querySelector('#sam-prv')?.addEventListener('click',function () {
         if (document.documentElement.getAttribute('dir') !== 'rtl'){
-            author.goTo('prev');
+            samSlider.goTo('prev');
         }else{
-            author.goTo('next');
+            samSlider.goTo('next');
         }
     });
 });
