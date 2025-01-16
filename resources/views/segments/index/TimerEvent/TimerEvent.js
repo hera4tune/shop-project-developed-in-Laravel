@@ -5,7 +5,6 @@ function startCountdown(unixTimestamp) {
         const remainingTime = unixTimestamp - now;
 
         if (remainingTime <= 0) {
-            countdownElement.innerHTML = "Time's up!";
             clearInterval(interval);
         } else {
             const seconds = remainingTime % 60;
