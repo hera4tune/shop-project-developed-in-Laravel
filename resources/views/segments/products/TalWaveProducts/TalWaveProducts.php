@@ -35,7 +35,7 @@ class TalWaveProducts
         $setting = new Setting();
         $setting->section = 'theme';
         $setting->key = $part->area_name . '_' . $part->part.'_color_text';
-        $setting->value = '#ffae00';
+        $setting->value = '#ffffff';
         $setting->data = json_encode(['name' => 'tal-text-color']);
         $setting->type = 'COLOR';
         $setting->size = 4;
